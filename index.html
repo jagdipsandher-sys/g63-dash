@@ -247,7 +247,7 @@ body.show header,body.show nav,body.show #lks,body.show .acts,body.show #note,bo
 <script>window.G63_MAN='locked'</script><script>
 // Always run the newest version: check when the app opens and each time you come back to it. Never during a drive.
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>addEventListener('focus',()=>r.update().catch(()=>{}))).catch(()=>{});
- const MY='202612311147',chk=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!v||v===MY||document.body.classList.contains('live')||document.body.classList.contains('show')||document.body.classList.contains('rp')||sessionStorage.getItem('u')===v)return;sessionStorage.setItem('u',v);location.reload()}catch{}};
+ const MY='202612311151',chk=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!v||v===MY||document.body.classList.contains('live')||document.body.classList.contains('show')||document.body.classList.contains('rp')||sessionStorage.getItem('u')===v)return;sessionStorage.setItem('u',v);location.reload()}catch{}};
  setTimeout(chk,1500);document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,60000)}
 </script>
 <script>{
@@ -852,7 +852,7 @@ function audio(){ // call from a tap, phones refuse sound otherwise
  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;A.nb=nb;
  const noise=(type,f,Q)=>{const s=c.createBufferSource(),b=c.createBiquadFilter(),v=g(0);s.buffer=nb;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=Q;s.connect(b);b.connect(v);v.connect(comp);s.start(0,Math.random());return{b,v}};
  A.tur=noise('bandpass',5200,14);A.air=noise('bandpass',1500,.7);A.road=noise('lowpass',420,.5);
- (async()=>{try{await libs('engine.js',()=>window.G63_SND);const Z=window.G63_SND,bin=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer},dec=b=>new Promise((r,j)=>c.decodeAudioData(bin(b),r,j));
+ (async()=>{try{await libs('engine.js?v=2',()=>window.G63_SND);const Z=window.G63_SND,bin=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer},dec=b=>new Promise((r,j)=>c.decodeAudioData(bin(b),r,j));
   const all=await Promise.all([...Z.on.map((l,i)=>[l,i,1]),...Z.off.map((l,i)=>[l,i,0])].map(async([[len,b],i,ld])=>{const a=await dec(b),x=a.duration-len-Z.pad*2;return[a,i,ld,len,Z.pad+(x>.012?.025:0)]}));A.pops=await Promise.all(Z.pop.map(dec));for(const k of['shift','dump','start'])A.fx[k]=await dec(Z[k]);
   const t0=c.currentTime+.08;for(const[b,i,ld,len,at]of all){const s=c.createBufferSource(),v=g(0);s.buffer=b;s.loop=true;s.loopStart=at;s.loopEnd=at+len;s.connect(v);v.connect(eng);s.playbackRate.value=700/RP[i];s.start(t0,at);A.L.push({s,v,i,ld})}A.ready=true}catch(e){toast('The engine sound did not load');AU=null;S.snd&&c.close?.()}})()}
 function shot(b,v,rate=1,at=0){const A=AU;if(!A?.ready||!b)return;const c=A.c,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g);g.connect(A.fxg);s.start(c.currentTime+at)}
