@@ -4,6 +4,8 @@ A dash, drive recorder and car finder for a 2017 Mercedes AMG G63. It runs in th
 
 - **Record a drive** with the phone's GPS alone, or with an OBD2 plug on a browser that supports Bluetooth or USB.
 - **Review it** with a 3D car, telemetry, a route map and engine sound.
+- **Show mode** and the **Sound** button run the car up and down its seven gears, with backfires.
+- **Manual** is the owner's copy, encrypted. It opens only with a private code.
 - **My car** remembers where you parked and gives walking directions.
 
 Drives, parking spots and settings stay on the device. Nothing is uploaded. Map pictures come from Esri.
@@ -12,7 +14,7 @@ The app only reads from the car. It cannot clear codes or change settings. It is
 
 ## Files
 
-`index.html` is the app. `sw.js` makes it work offline: raise the version in it when any other file changes.
+`index.html` is the app. `sw.js` makes it work offline: raise the version in it when any other file changes, including the encrypted pages in `man/`.
 
 ## Credits
 
