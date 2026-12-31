@@ -266,10 +266,10 @@ body:not(.show) header,body:not(.show) main,body:not(.show) nav#nav{margin-left:
 </section>
 </main>
 
-<script>window.G63_MAN='locked';window.G63_PL='6xk8mno4uRIWbFoO+PfEYPLxyAXhlUY6z/VYbSRKPzAng0AzxrnQlXpFyOg='</script><script>
+<script>window.G63_MAN='locked';window.G63_PL='A5SkTT0GGOMnrfI1OToVJPnejA9Un0G1iLMXuua+YIK6S3H43c0Tv3QDHd8='</script><script>
 // Always run the newest version: check when the app opens and each time you come back to it. Never during a drive.
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>addEventListener('focus',()=>r.update().catch(()=>{}))).catch(()=>{});
- const MY='202612311355',chk=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!v||v===MY||document.body.classList.contains('live')||document.body.classList.contains('show')||document.body.classList.contains('rp')||sessionStorage.getItem('u')===v)return;sessionStorage.setItem('u',v);location.reload()}catch{}};
+ const MY='202612311400',chk=async()=>{if(document.hidden)return;try{const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();if(!v||v===MY||document.body.classList.contains('live')||document.body.classList.contains('show')||document.body.classList.contains('rp')||sessionStorage.getItem('u')===v)return;sessionStorage.setItem('u',v);location.reload()}catch{}};
  setTimeout(chk,1500);document.addEventListener('visibilitychange',chk);addEventListener('pageshow',chk);setInterval(chk,60000)}
 </script>
 <script>{
@@ -887,8 +887,8 @@ function audio(){ // call from a tap, phones refuse sound otherwise
  const cv=c.createConvolver();cv.buffer=ir;const wet=g(.16),eq=(t,f,q,d)=>{const b=c.createBiquadFilter();b.type=t;b.frequency.value=f;b.Q.value=q;b.gain.value=d;return b},e1=eq('highpass',27,.7,0),e2=eq('lowshelf',95,.7,2.5),e3=eq('peaking',330,.8,-1.5),e4=eq('lowpass',9000,.6,0);A.tone=e4;eng.connect(e1);e1.connect(e2);e2.connect(e3);e3.connect(e4);e4.connect(comp);e4.connect(cv);const fxg=A.fxg=g(1);fxg.connect(comp);fxg.connect(cv);cv.connect(wet);wet.connect(comp);const lim=c.createWaveShaper(),cu=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i-2048)/2048*4;cu[i]=Math.tanh(x*.9)*.97}lim.curve=cu;const pre=g(.25);comp.connect(out);out.connect(pre);pre.connect(lim);lim.connect(c.destination);
  const nb=c.createBuffer(1,c.sampleRate*2,c.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;A.nb=nb;
  const noise=(type,f,Q)=>{const s=c.createBufferSource(),b=c.createBiquadFilter(),v=g(0);s.buffer=nb;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=Q;s.connect(b);b.connect(v);v.connect(comp);s.start(0,Math.random());return{b,v}};
- A.tur=noise('bandpass',3600,5);A.air=noise('bandpass',620,.6);A.road=noise('lowpass',210,.5);
- (async()=>{try{await libs('engine.js?v=3',()=>window.G63_SND);const Z=window.G63_SND,bin=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer},dec=b=>new Promise((r,j)=>c.decodeAudioData(bin(b),r,j));
+ A.tur=noise('bandpass',3600,9);A.rush=noise('bandpass',1100,.9);A.wh=[1,1.037].map((k,i)=>{const o=c.createOscillator(),v=g(0),p=c.createStereoPanner?.();o.frequency.value=2000*k;o.connect(v);if(p){p.pan.value=i?.45:-.45;v.connect(p);p.connect(comp)}else v.connect(comp);o.start();return{o,v,k}});A.sp=0;A.lp=0;A.dt=0;A.air=noise('bandpass',620,.6);A.road=noise('lowpass',210,.5);
+ (async()=>{try{await libs('engine.js?v=4',()=>window.G63_SND);const Z=window.G63_SND,bin=b=>{const t=atob(b),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u.buffer},dec=b=>new Promise((r,j)=>c.decodeAudioData(bin(b),r,j));
   const all=await Promise.all([...Z.on.map((l,i)=>[l,i,1]),...Z.off.map((l,i)=>[l,i,0])].map(async([[len,b],i,ld])=>{const a=await dec(b),x=a.duration-len-Z.pad*2;return[a,i,ld,len,Z.pad+(x>.012?.025:0)]}));A.pops=await Promise.all(Z.pop.map(dec));for(const k of['shift','dump','start'])A.fx[k]=await dec(Z[k]);
   const t0=c.currentTime+.08;for(const[b,i,ld,len,at]of all){const s=c.createBufferSource(),v=g(0);s.buffer=b;s.loop=true;s.loopStart=at;s.loopEnd=at+len;s.connect(v);v.connect(eng);s.playbackRate.value=700/RP[i];s.start(t0,at);A.L.push({s,v,i,ld})}A.ready=true}catch(e){toast('The engine sound did not load');AU=null;S.snd&&c.close?.()}})()}
 function shot(b,v,rate=1,at=0){const A=AU;if(!A?.ready||!b)return;const c=A.c,s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g);g.connect(A.fxg);s.start(c.currentTime+at)}
@@ -899,12 +899,17 @@ function soundStep(dt){const A=AU;if(!A?.ready)return;const c=A.c,t=c.currentTim
  A.rpm+=(rpm-A.rpm)*Math.min(1,dt*(dm?24:14));A.ld+=(clamp((thr-.12)/.45,0,1)-A.ld)*Math.min(1,dt*9);
  let i=0;while(i<RP.length-2&&RP[i+1]<=A.rpm)i++;const f=clamp((A.rpm-RP[i])/(RP[i+1]-RP[i]),0,1),vol=(.52+.56*A.ld+.34*A.rpm/6300)*clamp((A.rpm-320)/280,0,1)*(t<(A.hold||0)?0:1);set(A.tone.frequency,1500+A.rpm*.55+A.ld*4200,.08);
  for(const l of A.L){set(l.s.playbackRate,A.rpm/RP[l.i],.03);set(l.v.gain,(l.i===i?1-f:l.i===i+1?f:0)*(l.ld?Math.sin(A.ld*1.57):Math.cos(A.ld*1.57))*vol,A.hold&&t<A.hold+.5?.16:.04)}
- set(A.tur.b.frequency,2300+bst*1500+A.rpm*.2,.15);set(A.tur.v.gain,.018*Math.min(1,bst/1.2)**1.5,.15);set(A.air.v.gain,.03*A.ld*A.rpm/6000,.1);set(A.road.v.gain,.05*clamp((D.spd||0)/130,0,1),.25)}
+ // two turbos: they lag behind the pedal, whistle as they spin up, and let go with a rush when it shuts
+ const want=clamp(Math.max(bst/1.25,A.ld*.5)*(.4+.6*Math.min(1,A.rpm/3200)),0,1);A.sp+=(want-A.sp)*Math.min(1,dt*(want>A.sp?1.9:1.7));const q=A.sp,wob=1+.004*Math.sin(t*31)+.003*Math.sin(t*47);
+ for(const w of A.wh){set(w.o.frequency,(1100+q*2900+A.rpm*.2)*w.k*wob,.03);set(w.v.gain,.027*q**2.1*(.35+.65*A.ld),.06)}
+ set(A.tur.b.frequency,1100+q*2900+A.rpm*.2,.05);set(A.tur.v.gain,.27*q**1.8*(.3+.7*A.ld),.06);set(A.rush.b.frequency,650+q*1500,.08);set(A.rush.v.gain,.085*q**1.4*(.2+.8*A.ld),.07);
+ if(A.lp>.6&&A.ld<A.lp-.25&&thr<.3&&q>.3&&t-A.dt>.7){A.dt=t;shot(A.fx.dump,.16+.42*q,1.1-.18*q);A.lp=0}A.lp=Math.max(A.ld,A.lp-dt*.8);
+ set(A.air.v.gain,.03*A.ld*A.rpm/6000,.1);set(A.road.v.gain,.05*clamp((D.spd||0)/130,0,1),.25)}
 // Pops and shift cracks: a flash from the side pipes, and the noise if the sound is on
 let dsnd=false,fxA=null,popTill=0,shiftAt=0;
 const sndOn=()=>!!AU?.ready&&(rep?S.snd:dsnd);
 function duck(d,ms){const e=AU.eng.gain,t=AU.c.currentTime;e.cancelScheduledValues(t);e.setValueAtTime(e.value,t);e.linearRampToValueAtTime(d,t+.008);e.setValueAtTime(d,t+ms/1000);e.linearRampToValueAtTime(1,t+ms/1000+.035)}
-function bang(k,v,sd){X.flame?.(sd??(Math.random()<.5?-1:1),v);if(!sndOn())return;if(k==='crack'){duck(.22,70);shot(AU.fx.shift,.55*v+.15,.94+Math.random()*.1,.03);shot(AU.fx.dump,.07,.9+Math.random()*.08,.05)}else pop(Math.random()*5|0,.2+v*.42)}
+function bang(k,v,sd){X.flame?.(sd??(Math.random()<.5?-1:1),v);if(!sndOn())return;if(k==='crack'){AU.sp=(AU.sp||0)*.62;duck(.22,70);shot(AU.fx.shift,.55*v+.15,.94+Math.random()*.1,.03);shot(AU.fx.dump,.10+.2*(AU.sp||0),1.12+Math.random()*.08,.03)}else pop(Math.random()*5|0,.2+v*.42)}
 function popStep(dt){const now=performance.now(),on=cur==='Drive'&&(rep?rep.on:dm);if(!on){fxA=null;popTill=0;return}
  if(popTill>now&&Math.random()<dt*(dm?7:4))bang('pop',.35+Math.random()*(dm?.65:.4));if(dm)return;
  const thr=clamp((D.thr??D.ped??(X.acc>-.3?18+X.acc*26:0))/100,0,1),rpm=D.rpm||0;if(!fxA||now-fxA[2]>160){if(fxA){if(fxA[0]>.45&&thr<.22&&rpm>2200)popTill=now+1000}fxA=[thr,rpm,now]}}
@@ -919,7 +924,7 @@ function demoStep(dt){const show=document.body.classList.contains('show');if(!dm
   if(t>5.1){m.p=1;m.t=0;m.n=0;if(show)S.look='c'}}
  else if(m.p===1){ // flat out
   thr=100;if(m.sh>0){m.sh-=dt;go(kr(),22)}else{m.v+=GA[m.g]*dt*(m.t<.5?.6:1);go(Math.max(kr(),m.t<1?3400:900),16);
-   if(m.g<6&&kr()>=UP[m.g]){m.g++;m.sh=.2;bang('crack',.85,0)}if(m.g===6&&m.v*3.6>=214){m.p=2;m.t=0;popTill=performance.now()+1300;if(sndOn())shot(AU.fx.dump,.12,.85)}}}
+   if(m.g<6&&kr()>=UP[m.g]){m.g++;m.sh=.2;bang('crack',.85,0)}if(m.g===6&&m.v*3.6>=214){m.p=2;m.t=0;popTill=performance.now()+1300;}}}
  else if(m.p===2){m.v=Math.max(0,m.v-1.4*dt);go(kr(),14);if(m.t>1.5){m.p=3;m.t=0}}
  else if(m.p===3){ // brakes, back down through the box with a blip each time
   m.v=Math.max(0,m.v-(m.v>30?6.2:7.4)*dt);if(m.sh>0){m.sh-=dt;thr=m.sh>.07?88:0;go(kr()*(m.sh>.07?1.22:1.02),24);if(m.sh<=0)popTill=performance.now()+320}else go(Math.max(700,kr()),14);
